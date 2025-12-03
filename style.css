@@ -1,0 +1,338 @@
+/* ----------------------------------------------------
+   Global Styles
+---------------------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Poppins", Arial, sans-serif;
+    color: #fff;
+    position: relative;
+    z-index: 1;
+}
+
+/* Video Background */
+#video-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+
+/* Overlay */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: -1;
+}
+
+/* Sections */
+.section {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+    padding: 60px 0;
+}
+
+/* ----------------------------------------------------
+   Navbar
+---------------------------------------------------- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 5%;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(6px);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 20;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 700;
+    color: #fff;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: #d8e9ff;
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #fff;
+    text-shadow: 0 0 10px #5bc0ff;
+}
+
+/* Mobile Menu Button */
+.menu-toggle {
+    display: none;
+    font-size: 28px;
+    background: none;
+    border: none;
+    color: white;
+}
+
+/* ====================================================
+   HERO CENTERED PROFILE
+==================================================== */
+#hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    padding-top: 70px; /* space for navbar */
+}
+
+/* Hero Center Box */
+.hero-center {
+    margin-top: 40px;
+    animation: fadeInUp 1s ease;
+}
+
+/* Hero Profile Picture */
+.hero-profile-pic {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    border: 3px solid #5bc0ff;
+    box-shadow: 0 0 15px rgba(91, 192, 255, 0.8);
+    object-fit: cover;
+    margin-bottom: 18px;
+}
+
+/* Name + Tagline */
+.hero-name {
+    font-size: 44px;
+    font-weight: 700;
+    text-shadow: 0 0 10px rgba(255,255,255,0.7);
+}
+
+.hero-tagline {
+    font-size: 20px;
+    color: #cfe9ff;
+    margin-top: 5px;
+    text-shadow: 0 0 8px rgba(91,192,255,0.7);
+}
+
+/* Fade animation */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ----------------------------------------------------
+   About Section
+---------------------------------------------------- */
+.profile-card {
+    display: flex;
+    gap: 30px;
+    padding: 30px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 18px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    margin-top: 40px;
+}
+
+.about-lift{
+    margin-top: -100px;
+}
+
+.profile-pic {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    border: 3px solid #5bc0ff;
+    box-shadow: 0 0 12px #5bc0ff;
+    object-fit: cover;
+}
+
+.tagline {
+    font-size: 18px;
+    color: #add8ff;
+    margin-bottom: 12px;
+}
+
+/* ----------------------------------------------------
+   Skills Section
+---------------------------------------------------- */
+.skills-container {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+
+}
+
+.skill-card {
+    padding: 12px 20px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 10px;
+    backdrop-filter: blur(6px);
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* ----------------------------------------------------
+   Projects Section
+---------------------------------------------------- */
+#projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 25px;
+    margin-top: 10px;
+}
+
+.project-card {
+    padding: 22px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 15px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+    transition: 0.3s;
+}
+
+.project-card:hover {
+    transform: translateY(-6px);
+}
+
+/* ----------------------------------------------------
+   Contact Section
+---------------------------------------------------- */
+.contact-form {
+    background: rgba(255,255,255,0.15);
+    padding: 30px;
+    border-radius: 18px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    margin-top: 20px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    background: rgba(255,255,255,0.85);
+    margin-bottom: 12px;
+}
+
+.submit-btn {
+    padding: 12px 22px;
+    background: linear-gradient(45deg, #5bc0ff, #4e37d4);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.submit-btn:hover {
+    transform: scale(1.05);
+}
+
+/* ----------------------------------------------------
+   Footer
+---------------------------------------------------- */
+.main-footer {
+    text-align: center;
+    padding: 15px;
+    background: rgba(0,0,0,0.35);
+    backdrop-filter: blur(6px);
+    margin-top: 40px;
+}
+
+/* ----------------------------------------------------
+   Responsive Styling
+---------------------------------------------------- */
+@media (max-width: 768px) {
+
+    /* Mobile menu visible */
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 70px;
+        right: 0;
+        background: rgba(0,0,0,0.7);
+        flex-direction: column;
+        width: 180px;
+        padding: 20px;
+        display: none;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .profile-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .profile-pic {
+        margin: auto;
+    }
+}
+
+/* ----------------------------------------------------
+   Scroll Reveal Animation
+---------------------------------------------------- */
+.profile-card, .project-card, .contact-form {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: 0.6s ease;
+}
+
+.profile-card.show,
+.project-card.show,
+.contact-form.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+#skills {
+    padding-bottom: 20px;
+}
+
+#projects {
+    padding-top: 10px;
+}
+
